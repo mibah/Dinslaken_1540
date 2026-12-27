@@ -1,0 +1,21 @@
+{
+  "name": "dinslaken",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/alegreya": "^6.0.1",
+    "@fontsource/grenze-gotisch": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "n8ao": "^2.1.2",
+    "playwright-core": "^1.66.1",
+    "postprocessing": "^6.39.6",
+    "three": "^0.188.0"
+  }
+}

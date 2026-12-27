@@ -1,0 +1,10 @@
+// node werkzeug/bauen.mjs  ->  seite/index.html, seite/spiel.js, seite/daten/*.js
+import * as esbuild from 'esbuild'; import fs from 'fs'; import path from 'path';
+const O='seite'; fs.rmSync(O,{recursive:true,force:true}); fs.mkdirSync(O+'/daten',{recursive:true});
+await esbuild.build({entryPoints:['src/main.js'],bundle:true,format:'iife',minify:true,target:['chrome110','firefox115','safari16.4'],outfile:O+'/spiel.js',legalComments:'eof',logLevel:'warning'});
+const D=fs.readdirSync('daten').filter(f=>/^d\d+\.js$/.test(f)).sort((a,b)=>parseInt(a.slice(1))-parseInt(b.slice(1))); for(const f of D) fs.copyFileSync('daten/'+f,O+'/daten/'+f);
+const w=(p,n,g)=>{ const b=fs.readFileSync('node_modules/@fontsource/'+p).toString('base64'); return `@font-face{font-family:"${n}";font-weight:${g};font-display:swap;src:url(data:font/woff2;base64,${b}) format("woff2")}`; };
+const css=[w('grenze-gotisch/files/grenze-gotisch-latin-600-normal.woff2','Grenze Gotisch',600),w('alegreya/files/alegreya-latin-400-normal.woff2','Alegreya',400),w('alegreya/files/alegreya-latin-700-normal.woff2','Alegreya',700)].join('\n');
+const lader=`(async()=>{const L=${JSON.stringify(D.map(f=>'daten/'+f))},w=document.querySelector('#was'),lade=s=>new Promise((a,b)=>{const e=document.createElement('script');e.src=s;e.onload=()=>{e.remove();a()};e.onerror=()=>b(new Error(s+' fehlt'));document.head.append(e)});try{for(let i=0;i<L.length;i++){w.textContent='Daten werden geladen, Teil '+(i+1)+' von '+L.length;await lade(L[i])}await lade('spiel.js')}catch(e){w.textContent='Laden fehlgeschlagen: '+e.message+'. Bitte die Seite neu laden.'}})();`;
+let h=fs.readFileSync('src/seite.html','utf8').replace('/*SCHRIFT*/',()=>css).replace('/*LADER*/',()=>lader).replace('<!--DATEN-->\n',''); fs.writeFileSync(O+'/index.html',h);
+let s=0; for(const f of fs.readdirSync(O,{recursive:true})){ const p=path.join(O,f),t=fs.statSync(p); if(t.isFile()) s+=t.size; } console.log('fertig',(s/1e6).toFixed(1),'MB, spiel.js',(fs.statSync(O+'/spiel.js').size/1e6).toFixed(2));

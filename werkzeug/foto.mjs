@@ -1,0 +1,8 @@
+// node werkzeug/foto.mjs name "js" ...  : Testbilder aus dem Spiel
+import { chromium } from 'playwright-core'; import fs from 'fs';
+const [,, plan, q='mittel', W='1100', H='620']=process.argv; const P=JSON.parse(fs.readFileSync(plan));
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--use-gl=angle','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']}); const p=await b.newPage({viewport:{width:+W,height:+H}});
+const fehler=[]; p.on('console',m=>{ const t=m.text(); if(m.type()==='error'||m.type()==='warning'){ if(!/GPU stall|GL Driver Message/.test(t)&&fehler.length<14) fehler.push(m.type()+': '+t.slice(0,1500)); } else if(/^LOG/.test(t)) console.log(t); }); p.on('pageerror',e=>fehler.push('pageerror '+(e.stack||e).toString().slice(0,900)));
+const t0=Date.now(); await p.goto('file:///home/claude/dinslaken/seite/index.html?test=1&q='+q); try{ await p.waitForFunction('self.FERTIG||self.FEHLER',null,{timeout:300000}); }catch(e){ console.log('Zeit um', await p.evaluate("document.querySelector('#was').textContent")); } console.log('geladen',(Date.now()-t0)/1000,'s', await p.evaluate('self.FEHLER||""'));
+if(await p.evaluate('!!self.FERTIG')) for(const s of P){ const t=Date.now(); try{ const r=await p.evaluate(s.js); if(r!==undefined&&r!==null) console.log(s.n,JSON.stringify(r)); if(!s.kein) await p.waitForTimeout(+process.env.W||500); if(!s.kein) await p.screenshot({path:'/tmp/f_'+s.n+'.jpg',type:'jpeg',quality:82,timeout:500000}); }catch(e){ console.log(s.n,'!!',String(e).slice(0,400)); } console.log(s.n,(Date.now()-t)/1000,'s'); }
+console.log(fehler.join('\n---\n')); await b.close();
