@@ -1,0 +1,6 @@
+// node werkzeug/lauf.mjs 2000 : echter Start wie beim Spieler, dann mit W, A, S und D loslaufen
+import { chromium } from 'playwright-core'; const J=process.argv[2]||'2000';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--use-gl=angle','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']}); const p=await b.newPage({viewport:{width:900,height:520}}); const F=[]; p.on('pageerror',e=>F.push(String(e)));
+await p.goto('file:///home/claude/dinslaken/seite/index.html?test=1&q=leicht&jahr='+J); await p.waitForFunction("document.body.classList.contains('bereit')&&self.SPIEL",null,{timeout:300000}); await p.waitForTimeout(1500); const lauf=n=>p.evaluate(n=>{ for(let i=0;i<n;i++) SPIEL.bild(.05); },n); await p.click('#start'); await p.waitForTimeout(500); await lauf(60); await p.waitForTimeout(3000);
+const wo=()=>p.evaluate('[SPIEL.ich.x,SPIEL.ich.z].map(v=>+v.toFixed(1))'); console.log('Start',await wo()); await p.screenshot({path:'/tmp/f_start.jpg',type:'jpeg',quality:84,timeout:300000});
+for(const k of ['KeyD','KeyS','KeyA','KeyW']){ const a=await wo(); await p.keyboard.down(k); await lauf(100); await p.keyboard.up(k); const c=await wo(); console.log(k,c,'Weg',Math.hypot(c[0]-a[0],c[1]-a[1]).toFixed(1),'m'); } console.log('Fehler',F); await b.close();

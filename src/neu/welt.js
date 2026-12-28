@@ -22,7 +22,7 @@ export async function baueWelt({S,M,K,R,melde,warte,lichter}){
     const n=piena?62:leggera?24:44; for(let i=0;i<n;i++){ const k=knoten({x:290,z:-155},0,170); if(k<0) continue; const t=typ[i%typ.length]; const q=V.KN[k],g=V.gehend(t,q.x,q.z,kleid(t)); setz(g,k); geher.push(g); } }
   let ui=0,vn={x:0,z:0}; function umfeld(p){ kk.aktualisiere(p); for(const m of netze){ const c=m.geometry.boundingSphere; m.visible=Math.hypot(c.center.x-p.x,c.center.z-p.z)-c.radius<(m.name[0]==='h'?(leggera?900:p.y>40?2900:1900):m.name[0]==='m'?420:9000); } for(const b of dk.beweg) if(b.art==='rad') b.o.rotation.z=uni.uTempo.value*b.s*1.15; else b.o.rotation.z=-uni.uTempo.value*.28;
     if(!V) return; vn=p; vk.FG.length=0; for(const g of geher) if(g.quer&&g.ziel&&g.dist<120) vk.FG.push(g); if(geher.length&&(p.y??0)<40){ const g=geher[ui=(ui+1)%geher.length],d=Math.hypot(g.x-p.x,g.z-p.z),st=inZone('mitte',p.x,p.z); if(d>(st?120:95)&&!g.redet){ const k=knoten(p,38,st?95:80); if(k>=0) setz(g,k); } } }
-  const start=[-38,3], blick=[-9,38];
+  const start=[-26.5,15.5], blick=[-35.6,8.2];
   const TK=T=>{ const a=.52+Math.sin(T*.05)*.10; return [S2[0]-Math.cos(a)*262,36+3*Math.sin(T*.07),S2[1]+Math.sin(a)*262]; }; await melde('Der Bagger ist fertig'); await bo.alleBloecke(warte); { const [x,,z]=TK(0); for(const [u,v] of [[x,z],[S2[0],S2[1]],[start[0],start[1]]]) { la.aktualisiere({x:u,z:v},true); await warte(); } }
   void THREE; void FUSS; void innen; void h2; void vn;
   return {M2,la,H:[],HL:[],kl:null,pfl,netzeL:netze,boden:bo,wege,netz,dk,vk,kk,start,blick,nacht:v=>{ uNacht.value=v; },leute,verkehr:{aktualisiere:(dt,p)=>vk.aktualisiere(dt,p)},stellen_:()=>[],namen:NAMEN,umfeld,
