@@ -224,7 +224,7 @@ export function umore(g,dt,T,eroe){
   else if(m==='guardia'){ B-=.1; O-=.05; }
   else if(/^fermo/.test(m)&&!g.ascolta){ O-=.28*sm(.3,.95,Math.sin(T*.047+k*53)); /* ogni tanto la noia */ }
   if(g.ascolta){ const dice=g.diceT>0&&g.dice; S=Math.max(S,0)+(dice?.30:.46); B=dice?.08:.14; O=.05; P=dice?1:0; L=dice?0:1; D=0; A=0; }
-  else if(PARLA.test(m)){ P=m==='chiama'?.9:.85; if(m==='chiama'){ A=.28; B+=.3; } else S+=.06; }
+  else if(PARLA.test(m)||g.sprech){ P=m==='chiama'?.9:.85; if(m==='chiama'){ A=.28; B+=.3; } else S+=.06; }
   else if(g.posto?.c){ L=1; S+=m==='annuisce'?.46:.14; if(m==='nega'){ B-=.35; S-=.2; } }
   // chi gioca: di corsa da' fastidio, l'urto sorprende e poi indispettisce, il soldato scruta
   if(eroe){ const d=Math.hypot(eroe.x-g.x,eroe.z-g.z); if(d<2.4&&eroe.v>3.1) g.fast=Math.max(g.fast||0,g.bim?.3:.8); if(sold&&d<5){ B-=.28; S-=.18; O-=.18; } else if(!sold&&d<2&&eroe.v<1.5&&!g.rea&&m!=='prega') S+=.10; }
