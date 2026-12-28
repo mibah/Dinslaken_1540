@@ -34,8 +34,8 @@ export async function baueHoehen(warte){
   const kreuz=(L,f)=>{ for(const s of STR) for(let i=0;i<s.p.length-1;i++) for(let j=0;j<L.length-1;j++){ const a=s.p[i],b=s.p[i+1],q=schnitt(a,b,L[j],L[j+1]); if(q){ const l=Math.hypot(b[0]-a[0],b[1]-a[1]); f(s,q,[(b[0]-a[0])/l,(b[1]-a[1])/l]); } } };
   kreuz(EMSCHER,(s,q,u)=>{ if(BRUECKEN.some(b=>Math.hypot(b.x-q[0],b.z-q[1])<16)) return; BRUECKEN.push({x:q[0],z:q[1],u,b:s.gb+1.2,y:basis(...q)+1.55,s}); });
   // Unterfuehrungen: wo Strassen die Hauptstrecke kreuzen
-  kreuz(BAHN,(s,q,u)=>{ if(s.gb<4||UNTER.some(b=>Math.hypot(b.x-q[0],b.z-q[1])<26)) return; UNTER.push({x:q[0],z:q[1],u,b:Math.max(7,s.gb)+1,y:gleisY(...q)-.55,g:basis(...q)}); });
-  for(const o of UNTER) flaeche([[o.x-60,o.z-60],[o.x+60,o.z-60],[o.x+60,o.z+60],[o.x-60,o.z+60]],0,(k,q,x,z)=>{ const dx=x-o.x,dz=z-o.z,l=Math.abs(dx*o.u[0]+dz*o.u[1]),t=Math.abs(-dx*o.u[1]+dz*o.u[0]); if(l>58||t>o.b/2+1.2) return; const b=basis(x,z),ti=Math.max(0,o.g+4.9-o.y); H[k]=Math.min(H[k],b+.02-ti*(1-sm(15,56,l))); });
+  kreuz(BAHN,(s,q,u)=>{ if(s.gb<4||UNTER.some(b=>Math.hypot(b.x-q[0],b.z-q[1])<26)) return; UNTER.push({x:q[0],z:q[1],u,b:Math.max(7,s.gb)+1,y:gleisY(...q)-.55,g:basis(...q)}); }); { const o=UNTER.find(o=>Math.hypot(o.x-912,o.z+290)<18); if(o){ const s=o.u[0]<0?-1:1; o.u=[.968*s,-.25*s]; o.b=18.5; } } // die Strasse liegt hier in der Kurve: Sehne statt Tangente
+  for(const o of UNTER) flaeche([[o.x-60,o.z-60],[o.x+60,o.z-60],[o.x+60,o.z+60],[o.x-60,o.z+60]],0,(k,q,x,z)=>{ const dx=x-o.x,dz=z-o.z,l=Math.abs(dx*o.u[0]+dz*o.u[1]),t=Math.abs(-dx*o.u[1]+dz*o.u[0]); if(l>58||t>o.b/2+3) return; const b=basis(x,z),ti=Math.max(0,o.g+4.9-o.y); H[k]=Math.min(H[k],b+.02-ti*(1-sm(15,56,l))); });
   // Seen und Teiche
   for(const w of WASSER){ let m=0,n=0; for(const q of w.p){ m+=hoehe(...q); n++; } const y=m/n-.75; w.y=y; flaeche(w.p,9,(k,q,x,z)=>{ if(q>=0&&!w.loch.some(l=>innen(l,x,z))) H[k]=y-Math.min(2.2,.25+q*.35); else if(q>=0) H[k]=y+.5+(rausch(x*.05,z*.05))*.8; else H[k]=lerp(y+.45,H[k],sm(0,9,-q)); }); TEICH.push(w); }
   // Burg, Kirchhuegel
