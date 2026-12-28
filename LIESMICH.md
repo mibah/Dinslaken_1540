@@ -35,3 +35,7 @@ Grundriss nach dem Plan bei R. Stampfuß, Stadtgeschichte von Dinslaken, 1973, S
 ## Handy und Tablet
 
 Linker Daumen läuft (Stick), wischen dreht den Blick. Knöpfe: Springen, Schnell, Fliegen, im Flug Hoch, Runter, Landen. Leute und Infotafeln über die Knöpfe, die in der Nähe erscheinen.
+
+## Umland
+
+Hiesfeld, Lohberg, Bruch und Landwehr liegen im echten Maßstab östlich und nördlich der Stadt. Lageplan in `src/landplan.js`, Gelände in `src/land.js`, Bauten in `src/hiesfeld.js`, Texte in `src/landtexte.js`. Auf der Karte (M) schaltet U zwischen Stadt und Umland um.
