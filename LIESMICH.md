@@ -1,4 +1,4 @@
-# Dinslaken 1540
+# Dinslaken 1540 und 2000
 
 Begehbare 3D-Stadt im Browser. Quellen, Annahmen und Erfundenes stehen im Spiel unter `Q`.
 
@@ -29,7 +29,7 @@ Grundriss nach dem Plan bei R. Stampfuß, Stadtgeschichte von Dinslaken, 1973, S
 - F: fliegen und landen (Leertaste hoch, C runter, Umschalt schnell)
 - R: Infotafel zum Ort (I geht auch)
 - L: Ortsnamen (Schildchen) an und aus
-- O: Liste der 18 Orte, Enter reist hin
+- O: Liste der Orte, Enter reist hin
 - Pause (P), dann B: Bildschärfe automatisch oder immer voll
 
 ## Handy und Tablet
@@ -39,3 +39,11 @@ Linker Daumen läuft (Stick), wischen dreht den Blick. Knöpfe: Springen, Schnel
 ## Umland
 
 Hiesfeld, Lohberg, Bruch und Landwehr liegen im echten Maßstab östlich und nördlich der Stadt. Lageplan in `src/landplan.js`, Gelände in `src/land.js`, Bauten in `src/hiesfeld.js`, Texte in `src/landtexte.js`. Auf der Karte (M) schaltet U zwischen Stadt und Umland um.
+
+## Zwei Zeiten
+
+Der Knopf „Zeitsprung“ auf der Startseite (oder Z, auch in der Pause) wechselt zwischen 1540 und 2000. Mit `?jahr=2000` am Ende der Adresse startet die Seite direkt im Jahr 2000. Beide Zeiten stecken in denselben Dateien.
+
+Die Welt von 2000 liegt in `src/neu/`: `stadt.js` und `daten.js` Grundriss, `haeuser2.js` Häuser, `denkmal2.js` Zeche, Kirchen, Rathaus, Bahnhof und Trabrennbahn, `verkehr2.js` Autos und Bahnen, `kleinkram2.js` Laternen, Läden und Haltestellen, `kleidung2.js` Kleidung und Frisuren, `nachtrag.js` Stadtkirche, Rittertor, Neutor, Sportplatz, Realschule, Polizei und Südlager, `nachtrag2.js` Hünxer Straße und die Kirchen der Stadtteile, `nachtrag3.js` Lohberger Park und Haus Hiesfeld, `nachtrag4.js` Burg, Bäckerei Schollin, Sparkasse, Post, Hotel garni, Bolzplatz und Spielplatz Talstraße, Mauer am VfB, Haltestelle am Neutor, Gesamtschule, `strassen98.js` Breiten, Namen und fehlende Stücke der Straßen, `texte.js` Leute, Infotafeln, Chronik und Quellen.
+`luft98.js` hält fest, welche Häuser 1998 schon standen, ihre Dachfarben und die Baumkronen. Luftbild 1998: © Regionalverband Ruhr, dl-de/by-2-0.
+Grundriss 2000: Kartendaten © OpenStreetMap-Mitwirkende (ODbL), SRTM, Kartendarstellung © OpenTopoMap (CC-BY-SA).

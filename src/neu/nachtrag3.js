@@ -1,0 +1,28 @@
+// Nach dem Luftbild von 1998 ergaenzt: spaeter abgerissene Hallen, Lohberger Park mit Abenteuerspielplatz, Bolzplatz Talstrasse, VfB-Tennis, Haus Hiesfeld
+import { LAGE as L } from './stoffe2.js'; import { linb } from './haeuser2.js'; import { hoehe } from './gelaende.js'; import { SPORT, h2 } from './stadt.js';
+export function baueNachtrag3({B,K,T,lin,fe,tafel,balken3,bau,lok,schildAn}){
+  const GRAU=lin('9a9d9e'),WEISS=lin('f1efe8'),DUNKEL=lin('2f3133'),HOLZ=[.8,.62,.48],SEIL=lin('b89a6a'),rot=lin('b5342c'),blau=lin('2f6fa8'),gelb=lin('e0b020');
+  // ==== Gewerbe suedlich der Wiesenstrasse (heute abgerissen)
+  const halle={n:1,gh:6,lage:L.blech,f:linb('e4e7e8'),flach:true,achse:4,sock:.2},alt={n:2,gh:3.8,lage:L.werk,f:linb('8b7a70'),flach:true,achse:4,sock:.2},buero={n:3,gh:3.1,lage:L.buero,f:linb('c9ccc8'),flach:true,achse:3.2,sock:.4};
+  for(const [x,z,W,D,w,s] of [[641,129.5,73,17.5,-1.679,halle],[699,95,58,52,-.098,alt],[695,168,84,28,-1.676,alt],[583,143,33,20,-.04,buero],[731.5,263,63,12.5,-1.69,buero],[755,262.5,63,12.5,-1.69,buero]]) bau([x,z],w,W,D,s,hoehe(x,z));
+  // ==== VfB-Tennis am Fischerbusch: Zaun ringsum
+  { const gr=lin('3f6b52'),Z=[[[1322,-1740],[1352,-1744]],[[1356,-1744.5],[1387,-1748.5]]]; for(const [a,b] of Z){ const l=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],w=Math.atan2(-(b[1]-a[1]),b[0]-a[0]),n=Math.round(l/3),y=hoehe(...m); B.setz(m[0],y,m[1],w); for(let i=0;i<=n;i++) B.kasten('stahl',-l/2+i*l/n,-.6,0,.06,3.4,.06,gr); for(const h of [.05,1.4,2.75]) B.kasten('stahl',0,h,0,l,.04,.04,gr); B.poly('netz',[[-l/2,0,0],[l/2,0,0],[l/2,2.8,0],[-l/2,2.8,0]],[.35,.5,.42],[[0,0],[l*3,0],[l*3,9],[0,9]]); K.kasten(m[0],m[1],l/2,.08,w,y-1,y+3); } schildAn([1352,-1702],'VfB Lohberg · Tennis',{w:5,h:.7,y:2.6,bg:'#f7c600',fg:'#111'}); }
+  // ==== Abenteuerspielplatz im Lohberger Park
+  const st=(x,z,w,f)=>{ const y=hoehe(x,z); B.setz(x,y,z,w); f(y,lok([x,z],w)); };
+  // Turm mit Rutsche, Netz und Haengebruecke
+  st(1217,-2107,.5,(y,W)=>{ const turm=(u,v,h)=>{ for(const a of [-1,1]) for(const b of [-1,1]) B.kasten('balken',u+a,-.3,v+b,.18,h+2.9,.18,HOLZ); B.kasten('bretter',u,h,v,2.3,.12,2.3,HOLZ,{unten:1}); for(const b of [-1,1]) for(const q of [.45,.95]) B.kasten('balken',u,h+q,v+b,2,.09,.09,HOLZ); B.kasten('bretter',u-.62,h+2.45,v,1.5,.1,2.6,[.62,.3,.25],{unten:1}).kasten('bretter',u+.62,h+2.45,v,1.5,.1,2.6,[.62,.3,.25],{unten:1}); for(const a of [-1,1]) for(const b of [-1,1]){ const q=W(u+a,v+b); K.kreis(q[0],q[1],.16,y-1,y+h+2.5); } }; turm(-4,0,1.9); turm(4.2,.6,1.5);
+    for(let i=0;i<11;i++){ const t=(i+.5)/11; B.kasten('bretter',-3+t*6.2,1.86-.35*Math.sin(t*Math.PI)-.36*t,.3*t,.44,.06,1,HOLZ,{unten:1}); } for(const b of [-.5,.5]) balken3(B,'eisen',[-3,2.8,b],[3.2,2.4,b+.3],.05,.05,SEIL);
+    balken3(B,'stahl',[-5.1,1.95,0],[-8.9,.3,0],.6,.06,GRAU); for(const b of [-.32,.32]) balken3(B,'stahl',[-5.1,2.15,b],[-8.9,.5,b],.06,.2,rot);
+    for(let i=0;i<5;i++) balken3(B,'eisen',[4.2-1+i*.5,0,3.2],[4.2-1+i*.5,1.5,1.6],.04,.04,SEIL); for(let i=0;i<4;i++) B.kasten('eisen',4.2,.3+i*.36,2.95-i*.4,2,.04,.04,SEIL); });
+  // Schaukel, Seilbahn am Hang, Wippe, Sandkasten
+  st(1230,-2102,1.1,(y,W)=>{ for(const x of [-2.6,2.6]){ balken3(B,'stahl',[x,0,-1.2],[x,2.6,0],.1,.1,blau); balken3(B,'stahl',[x,0,1.2],[x,2.6,0],.1,.1,blau); const q=W(x,0); K.kreis(q[0],q[1],.4,y-1,y+2.6); } B.kasten('stahl',0,2.55,0,5.4,.1,.1,blau); for(const x of [-1.2,1.2]) B.kasten('stahl',x-.2,.5,0,.02,2.05,.02,GRAU).kasten('stahl',x+.2,.5,0,.02,2.05,.02,GRAU).kasten('matt',x,.46,0,.5,.05,.22,DUNKEL,{unten:1}); });
+  st(1209,-2100,.2,()=>{ B.kasten('balken',0,0,0,8,.35,12,HOLZ).kasten('putz',0,.02,0,7.5,.34,11.5,[1.3,1.1,.75]); });
+  { const a=[1328,-2048],b=[1314,-2084],ya=hoehe(...a),yb=hoehe(...b),l=Math.hypot(b[0]-a[0],b[1]-a[1]),w=Math.atan2(-(b[1]-a[1]),b[0]-a[0]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2]; B.setz(m[0],0,m[1],w); balken3(B,'eisen',[-l/2,ya+3.4,0],[l/2,yb+3,0],.05,.05,DUNKEL); for(const [u,y] of [[-l/2,ya],[l/2,yb]]) for(const s of [-1,1]) balken3(B,'balken',[u,y-.3,s*1.1],[u,y+3.5,0],.18,.18,HOLZ); B.kasten('eisen',-l/2+4,ya+1,0,.04,2.3,.04,SEIL).kasten('matt',-l/2+4,ya+.9,0,.36,.08,.36,DUNKEL,{unten:1}); for(const [q,y] of [[a,ya],[b,yb]]) K.kreis(q[0],q[1],.8,y-1,y+3); }
+  st(1240,-2115,2.2,(y,W)=>{ B.kasten('stahl',0,0,0,.2,.7,.5,gelb); balken3(B,'bretter',[-1.8,.35,0],[1.8,1.05,0],.24,.08,HOLZ); const q=W(0,0); K.kreis(q[0],q[1],.4,y-1,y+.8); });
+  for(const [x,z,w] of [[1246,-2098,-1.9],[1222,-2086,3.1],[1290,-1977,.4],[1377,-2003,-1.2],[1268,-2070,2.4]]) st(x,z,w,y=>{ B.kasten('bretter',0,.42,0,1.8,.06,.4,HOLZ,{unten:1}).kasten('bretter',0,.62,-.24,1.8,.34,.05,HOLZ).kasten('stein',-.7,0,0,.12,.42,.4,[.9,.9,.9]).kasten('stein',.7,0,0,.12,.42,.4,[.9,.9,.9]); K.kasten(x,z,.9,.25,w,y-1,y+.9); });
+  st(1246,-1977,-.75,()=>{ B.kasten('balken',-1.3,0,0,.12,2.2,.12,HOLZ).kasten('balken',1.3,0,0,.12,2.2,.12,HOLZ); tafel(B,T.neu('Freizeitanlage Lohberg',{bg:'#2f6b45',fg:'#fff'}),0,1.35,.08,2.7,.6); });
+  // ==== Bolzplatz Talstrasse: niedriger Ballfangzaun hinter den Toren
+  { const s=SPORT.find(q=>q.art==='bolz'&&!q.c),W=lok([s.x,s.z],s.w),gr=lin('4a6b55'); for(const v of [-1]){ const c=W(0,v*(s.b+1.2)); B.setz(c[0],s.y,c[1],s.w); for(let i=0;i<=6;i++) B.kasten('stahl',-9+i*3,-.3,0,.08,4.3,.08,gr); for(const h of [.1,2,3.95]) B.kasten('stahl',0,h,0,18,.05,.05,gr); B.poly('netz',[[-9,0,0],[9,0,0],[9,4,0],[-9,4,0]],[.4,.5,.42],[[0,0],[54,0],[54,12],[0,12]]); K.kasten(c[0],c[1],9,.1,s.w,s.y-1,s.y+4); } }
+  // ==== Haus Hiesfeld: Restaurant im alten Wasserschloss, Schild und Laternen an der Auffahrt
+  schildAn([2946,-556],'Haus Hiesfeld · Restaurant',{w:6.5,h:.8,y:3.1,bg:'#4a2f22',fg:'#f3e3c0'});
+  void fe; void WEISS; void h2; }
