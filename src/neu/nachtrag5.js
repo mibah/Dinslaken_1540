@@ -1,5 +1,5 @@
 // Altstadt genauer: Adler-Apotheke, Zorbas, Eiscafe am Altmarkt; dazu die Ecke Karl-Heinz-Klingen-Strasse / Krengelstrasse nach dem Luftbild von 1998
-import { LAGE as L } from './stoffe2.js'; import { linb, wand } from './haeuser2.js'; import { hoehe } from './gelaende.js'; import * as THREE_ from 'three';
+import { LAGE as L } from './stoffe2.js'; import { linb, wand } from './haeuser2.js'; import { hoehe } from './gelaende.js'; import * as THREE_ from 'three'; import { baueGarten } from './garten.js'; import { baueMuseum } from './museum.js'; import { baueTheater } from './theater.js';
 export function baueNachtrag5({B,N,K,T,lin,fe,tafel,balken3,bau,lok,an,walm,flach,stoss,recht}){
   const WEISS=lin('f1efe8'),GRAU=lin('8f9294'),DUNKEL=lin('2f3133'),STEIN=lin('d6d2c6'),EISEN=lin('26282a'),HOLZ=[.8,.62,.48];
   const vier=(P,y,sock,n,gh,lage,f,o={})=>{ for(let i=0;i<4;i++) wand(N,P[i],P[(i+1)%4],y,sock,n,gh,lage,f,{stein:o.stein,achse:o.achse||3,egu:1,u0:i,tief:o.tief,blind:(o.blind||[]).includes(i)}); };
@@ -7,22 +7,22 @@ export function baueNachtrag5({B,N,K,T,lin,fe,tafel,balken3,bau,lok,an,walm,flac
   const tisch=(x,z,o={})=>{ const y=hoehe(x,z),f=o.f||EISEN; B.setz(x,y,z,0); B.rund('matt',0,.7,0,.42,.42,.04,14,o.t||WEISS,{offen:false}).kasten('stahl',0,0,0,.06,.7,.06,GRAU).kasten('stahl',0,0,0,.44,.03,.44,GRAU); for(let k=0;k<(o.n||4);k++){ const a=(o.a||0)+k*Math.PI*2/(o.n||4),q=[x+Math.sin(a)*.82,z+Math.cos(a)*.82]; B.setz(q[0],y,q[1],a+Math.PI); B.kasten('matt',0,.44,0,.42,.04,.42,f,{unten:1}).kasten('matt',0,.48,-.2,.42,.42,.04,f); for(const [u,v] of [[-.18,-.18],[.18,-.18],[.18,.18],[-.18,.18]]) B.kasten('stahl',u,0,v,.03,.44,.03,GRAU); } K.kreis(x,z,.62,y-1,y+1.1); if(o.s) schirm(x,y,z,o.r||1.5,o.s); };
   const kuebel=(x,z,h=1)=>{ const y=hoehe(x,z); B.setz(x,y,z,0); B.rund('matt',0,0,0,.26,.34,.5,12,lin('8a8d8c')); B.form('laub',new THREE_.IcosahedronGeometry(.42*h,1).translate(0,.5+.34*h,0),[.55,.72,.42]); K.kreis(x,z,.34,y-1,y+1.2); };
 
-  // ==== Adler-Apotheke, Duisburger Strasse 51: 15,4 x 16,1 m, drei hohe Geschosse. Fassade nach Fotos
-  { const p=[100.9,130.9],w=4.73,W=15.4,D=16.1,P=recht(p,w,W,D),y=Math.min(...P.map(q=>hoehe(...q)))+.03,e0=4.7,H=y+12.9, ROT=linb('a66552'),PUTZG=linb('a39c8b');
-    vier(P,y,.45,1,e0-.45,L.glatt,PUTZG,{blind:[0,1,2,3]}); vier(P,y+e0,0,2,4.1,L.klinker,ROT,{stein:1,blind:[0],achse:4.2,tief:0}); { const {R0,R1}=walm(P,H,4.6,5,5,linb('4c4a4c'),.55); void R0; void R1; } stoss(P,y-5,H+2);
-    const F=(z=D/2)=>{ const q=lok(p,w)(0,z); B.setz(q[0],y,q[1],w); }; F();
+  // ==== Adler-Apotheke, Duisburger Strasse 51: Haus 13,5 x 16,1 m, links daneben das Tor zum Garten. Fassade nach Fotos
+  { const g0=[100.9,130.9],w=4.73,D=16.1,W=13.5,q0=lok(g0,w),p=q0(.95,0),P=recht(p,w,W,D),y=Math.min(...P.map(q=>hoehe(...q)))+.03,e0=4.2,H=y+11.7, ROT=linb('a66552'),PUTZG=linb('a39c8b'),CREME=linb('e8e0cd');
+    vier(P,y,.45,1,e0-.45,L.glatt,PUTZG,{blind:[0,1,2,3]}); wand(N,P[0],P[1],y+e0,0,2,3.75,L.klinker,ROT,{stein:1,blind:true,tief:0}); for(const i of [1,2,3]) wand(N,P[i],P[(i+1)%4],y+e0,0,2,3.75,L.putz,CREME,{achse:3.6,tief:0,egu:1,u0:i,eg:L.putz}); walm(P,H,4.4,4.6,4.6,linb('4c4a4c'),.55); stoss(P,y-5,H+2);
+    const F=()=>{ const q=lok(p,w)(0,D/2); B.setz(q[0],y,q[1],w); }; F();
     // Sockel, Gesimse, Fallrohre
-    B.kasten('matt',0,-.5,.03,W,.9,.1,lin('55524c'),{ohne:'h'}).kasten('matt',0,e0+4.12,.05,W+.1,.34,.16,lin('ded8c6'),{ohne:'h',unten:1}).kasten('matt',0,12.5,.14,W+.5,.42,.36,WEISS,{ohne:'h',unten:1}); for(const x of [-3.78,3.78]) B.kasten('stahl',x,0,.12,.12,12.5,.12,GRAU,{ohne:'h'}); for(const x of [-W/2+.06,W/2-.06]) B.kasten('matt',x,e0,.02,.14,8,.08,ROT.map(v=>v*0+.3),{ohne:'h'});
+    B.kasten('matt',0,-.5,.03,W,.85,.1,lin('55524c'),{ohne:'h'}).kasten('matt',0,e0+3.72,.05,W+.1,.32,.16,lin('ded8c6'),{ohne:'h',unten:1}).kasten('matt',0,11.3,.14,W+.5,.42,.36,WEISS,{ohne:'h',unten:1}); for(const x of [-3.3,3.35]) B.kasten('stahl',x,0,.12,.12,11.3,.12,GRAU,{ohne:'h'});
     // Erdgeschoss: vier Schaufenster, oben Bleiglas, in der Mitte die Tuer mit zwei Stufen
-    for(const [x,b] of [[-5.3,2.05],[-2.25,1.55],[2.25,1.55],[5.45,2.15]]){ fe(B,x,1.05,b,2.95,.02); B.kasten('matt',x,3.0,.1,b-.1,.95,.03,lin('6b7d74'),{ohne:'h'}).kasten('matt',x,2.96,.12,b,.07,.04,WEISS,{ohne:'h'}); for(let i=1;i<6;i++) B.kasten('matt',x-b/2+i*b/6,3.02,.13,.025,.9,.01,EISEN,{ohne:'h'}); }
-    B.kasten('dunkel',0,.38,.02,1.45,3.7,.05).kasten('matt',0,.4,.06,1.2,2.45,.06,lin('4b3626'),{ohne:'h'}).kasten('scheibe',0,1.1,.1,.75,1.6,.03).kasten('matt',0,2.95,.06,1.3,1.05,.04,lin('6b7d74'),{ohne:'h'}).kasten('matt',0,2.9,.09,1.4,.08,.05,WEISS,{ohne:'h'}).kasten('stein',0,-.05,.55,2.1,.25,1.1,[.95,.95,.94]).kasten('stein',0,.18,.36,1.8,.2,.72,[.95,.95,.94]); for(const x of [-.95,.95]) B.kasten('eisen',x,2.2,.14,.16,.55,.18);
+    for(const [x,b] of [[-4.7,1.8],[-1.95,1.4],[1.98,1.4],[4.92,1.92]]){ fe(B,x,.95,b,2.6,.02); B.kasten('matt',x,2.72,.1,b-.1,.8,.03,lin('6b7d74'),{ohne:'h'}).kasten('matt',x,2.68,.12,b,.07,.04,WEISS,{ohne:'h'}); for(let i=1;i<6;i++) B.kasten('matt',x-b/2+i*b/6,2.74,.13,.025,.76,.01,EISEN,{ohne:'h'}); }
+    B.kasten('dunkel',0,.38,.02,1.3,3.15,.05).kasten('matt',0,.4,.06,1.08,2.2,.06,lin('4b3626'),{ohne:'h'}).kasten('scheibe',0,1.05,.1,.7,1.4,.03).kasten('matt',0,2.7,.06,1.16,.85,.04,lin('6b7d74'),{ohne:'h'}).kasten('matt',0,2.62,.09,1.26,.08,.05,WEISS,{ohne:'h'}).kasten('stein',0,-.05,.55,1.9,.25,1.1,[.95,.95,.94]).kasten('stein',0,.18,.36,1.6,.2,.72,[.95,.95,.94]); for(const x of [-.86,.86]) B.kasten('eisen',x,2.0,.14,.14,.5,.16);
     // Vordach an der Stelle des alten Balkons
-    B.kasten('matt',0,e0-.02,.6,7.5,.34,1.2,STEIN,{unten:1}).kasten('stahl',0,e0+.32,.6,7.5,.05,1.22,GRAU);
+    B.kasten('matt',0,e0-.12,.6,6.6,.32,1.2,STEIN,{unten:1}).kasten('stahl',0,e0+.2,.6,6.6,.05,1.22,GRAU);
     // Obergeschosse: Mitte dreiteilig, aussen je ein breites Sprossenfenster
-    for(const [yy,h] of [[e0+.75,2.2],[e0+4.95,1.95]]) for(const [x,b,n] of [[-5.3,1.75,4],[-2.2,1.05,3],[0,1.7,4],[2.2,1.05,3],[5.45,1.75,4]]){ B.kasten('matt',x,yy-.16,.02,b+.42,h+.34,.08,STEIN,{ohne:'h'}).kasten('matt',x,yy-.26,.1,b+.5,.12,.2,STEIN,{ohne:'h',unten:1}); fe(B,x,yy,b,h,.05,{n,q:[.26,.5,.74]}); }
-    // Schmiedeeiserner Ausleger und Schrift
-    balken3(B,'eisen',[-6.9,5.6,.05],[-6.9,5.6,1.15],.05,.05); balken3(B,'eisen',[-6.9,6.15,.05],[-6.9,5.62,.8],.035,.035); B.rund('matt',-6.9,4.72,.8,.0,.0,.01,3,EISEN); B.kasten('matt',-6.9,4.7,.8,.1,.8,.72,lin('2c3a30'),{unten:1}); tafel(B,T.neu('Adler-Apotheke',{bg:'#efe9d8',fg:'#7d1d16',s:74}),0,4.72,1.215,3.1,.3);
-    for(const [x,z] of [[93.6-.55,137.4]]) kuebel(x,z,.8); }
+    for(const [yy,h] of [[e0+.78,1.95],[e0+4.5,1.75]]) for(const [x,b,n] of [[-4.62,1.55,4],[-1.9,.95,3],[0,1.5,4],[1.9,.95,3],[4.78,1.55,4]]){ B.kasten('matt',x,yy-.15,.02,b+.38,h+.3,.08,STEIN,{ohne:'h'}).kasten('matt',x,yy-.24,.1,b+.46,.11,.2,STEIN,{ohne:'h',unten:1}); fe(B,x,yy,b,h,.05,{n,q:[.26,.5,.74]}); }
+    // Ausleger und Schrift
+    balken3(B,'eisen',[-6.1,5.1,.05],[-6.1,5.1,1.15],.05,.05); balken3(B,'eisen',[-6.1,5.6,.05],[-6.1,5.12,.8],.035,.035); B.kasten('matt',-6.1,4.24,.8,.1,.78,.7,lin('2c3a30'),{unten:1}); tafel(B,T.neu('Adler-Apotheke',{bg:'#efe9d8',fg:'#7d1d16',s:74}),0,4.1,1.215,2.8,.28);
+    const gruen=baueGarten({B,N,K,lin,fe,balken3,bau,lok,an,recht,q0,w,D,P,y,PUTZG,EISEN,WEISS}); baueMuseum({B,N,K,T,lin,fe,tafel,balken3,lok,an,flach,stoss,gruen}); baueTheater({B,K,T,lin,tafel,balken3,an,gruen}); }
 
   // ==== Zorbas, Duisburger Strasse 40
   { const p=[70.9,99],w=1.885,W=10.8,D=14.5,P=recht(p,w,W,D),y=Math.min(...P.map(q=>hoehe(...q)))+.03,H=y+6.4; vier(P,y,.4,2,3,L.putz,linb('ece7da'),{blind:[0]}); walm(P,H,4.2,4,4,linb('7d4436')); stoss(P,y-5,H+2);

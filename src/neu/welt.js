@@ -1,6 +1,6 @@
 // Dinslaken um 2000: baut die Welt und gibt dem Hauptprogramm dieselben Dinge wie das Jahr 1540
 import * as THREE from 'three'; import { riceve } from '../savona/figure.js'; import { leggera, piena } from '../savona/qualita.js'; import { licht, uni } from '../stoffe.js'; import { pflanzen } from '../pflanzen.js'; import { zufall } from '../haus.js'; import { stoffe2, uNacht } from './stoffe2.js'; import { baueHoehen, hoehe } from './gelaende.js'; import { baueBoden2 } from './boden2.js'; import { baueHaeuser, stossNach } from './haeuser2.js'; import { baeume2 } from './baeume2.js'; import { baueDenkmale } from './denkmal2.js'; import { baueVerkehr } from './verkehr2.js'; import { baueKleinkram } from './kleinkram2.js'; import { NAMEN, GRUPPEN } from './texte.js';
-import { KA, STR, FUSS, innen, inZone, ohne, ohneHaus, E, S2, h2 } from './stadt.js';
+import { KA, STR, FUSS, innen, inZone, ohne, ohneHaus, E, S2, h2, GARTEN } from './stadt.js';
 // Kleidung: Jeans, Pullover, Hemden, Jacken
 const HOSE=[[.045,.07,.13],[.07,.10,.17],[.03,.04,.07],[.02,.02,.022],[.10,.13,.19],[.20,.17,.12],[.09,.09,.09]], OBEN=[[.55,.55,.53],[.30,.03,.035],[.03,.06,.16],[.05,.13,.08],[.02,.02,.022],[.42,.34,.20],[.28,.30,.32],[.50,.18,.05],[.16,.24,.38],[.62,.56,.44],[.34,.12,.22]];
 export async function baueWelt({S,M,K,R,melde,warte,lichter}){
@@ -9,7 +9,7 @@ export async function baueWelt({S,M,K,R,melde,warte,lichter}){
   await melde('Die Zeche fährt an'); const mats={...M,stahl:M2.stahl,matt:M2.matt,lack:M2.lack,scheibe:M2.scheibe,netz:M2.netz,haus:M2.haus}; const dk=baueDenkmale({S,K,mats,licht,M,lichter}); netze.push(...dk.netze); uni.uKirche.value.copy(dk.hki.inv); stoss(300,-160,400); await warte();
   let pfl=null; const la={aktualisiere(p,s){ const n=bo.netz.size; bo.aktualisiere(p,s); if(bo.netz.size!==n) pfl?.neu(); stoss(p.x,p.z); },spiegel:bo.spiegel,kachel:bo.kachel,KA,baeume:baeume2(K,ohne),netz:bo.netz};
   await melde('Laternen, Läden, Litfaßsäulen'); const kk=baueKleinkram({S,K,M,M2,mats,licht}); netze.push(...kk.netze); const vk=baueVerkehr({S,K,M2,mats,licht});
-  await melde('Stadtpark und Vorgärten'); pfl=await pflanzen(S,K,{boden:null,land:la,R,neu:1});
+  await melde('Stadtpark und Vorgärten'); pfl=await pflanzen(S,K,{boden:null,land:la,R,neu:1,rasen:(x,z)=>x>108&&x<143&&z>118&&z<153&&innen(GARTEN,x,z)});
   const wege=STR.filter(s=>s.fuss||s.gb-s.fb>1).map(s=>({p:s.p,b:s.fuss?6:2*((s.fb/2+.95)/.8+1)}));
   // ---- Leute
   let V=null; const geher=[], bins=new Map(), r=zufall(20.2); const typ=['popolano','giovane','artigiano','popolano','garzone','vecchio','giovane','mercante','bimbo','garzone','popolano','anziana'];

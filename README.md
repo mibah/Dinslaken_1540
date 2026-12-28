@@ -24,6 +24,7 @@ Der Knopf „Zeitsprung“ auf der Startseite (oder `Z`, auch in der Pause) wech
 | **Neutor** | ![Neutor 1540](bilder/1540-neutor.jpg) | ![Neutorplatz 2000](bilder/2000-neutor.jpg) |
 | **Rittertor** | ![Rittertor 1540](bilder/1540-rittertor.jpg) | ![Rittertor 2000](bilder/2000-rittertor.jpg) |
 | **Hiesfeld** | ![Dorfkirche 1540](bilder/dorfkirche.jpg) | ![Hiesfelder Markt 2000](bilder/2000-hiesfeld.jpg) |
+| **Voswinckelshof** | ![Voswinckelshof 1540](bilder/1540-voswinckelshof.jpg) | ![Voswinckelshof 2000](bilder/2000-voswinckelshof.jpg) |
 
 ## Dinslaken 2000
 
@@ -31,7 +32,11 @@ Der Knopf „Zeitsprung“ auf der Startseite (oder `Z`, auch in der Pause) wech
 |---|---|---|
 | ![VfB Lohberg](bilder/2000-vfb.jpg) | ![Schlackeberg](bilder/2000-schlackeberg.jpg) | ![Zeche Lohberg](bilder/2000-zeche.jpg) |
 
-44 Orte mit Infotafeln, dazu Autos, Straßenbahn 903 und Züge. Die Personen sind erfunden.
+**Burgtheater**, die Freilichtbühne seit 1934:
+
+![Burgtheater](bilder/2000-burgtheater.jpg)
+
+53 Orte mit Infotafeln, dazu Autos, Straßenbahn 903 und Züge. Die Personen sind erfunden.
 
 ## Dinslaken 1540
 
@@ -54,7 +59,7 @@ Auf der Karte (`M`) schaltet `U` zwischen Stadt und Umland um.
 
 ## Was es zu entdecken gibt
 
-- 🗺️ **Infotafeln** an 29 Orten (1540) und 44 Orten (2000)
+- 🗺️ **Infotafeln** an 29 Orten (1540) und 53 Orten (2000)
 - 💬 **Bewohner zum Ansprechen**, mit Gesprächen und einer Chronik samt Quellen
 - ✅ **Ehrlich gekennzeichnet**, was belegt, gedeutet oder erfunden ist (Taste `Q`)
 - 🕊️ **Flugmodus**, Tageszeiten und Karte
@@ -106,6 +111,12 @@ Die Seite wird aus dem Branch `gh-pages` veröffentlicht. Nach einem Neubau und 
 git subtree split --prefix seite -b gh-pages
 git push origin gh-pages
 ```
+
+## 🤝 Mitmachen erwünscht
+
+Ihr kennt Dinslaken und wisst etwas, das hier noch fehlt oder nicht stimmt? Wie ein Haus aussah, wo ein Laden war, eine Geschichte, ein altes Foto? Zusammenarbeit ist ausdrücklich erwünscht, denn nur so kommen die Details hinein.
+
+**Nehmt Kontakt auf:** einfach [hier ein Issue eröffnen](https://github.com/mibah/Dinslaken_1540/issues/new).
 
 ## Rechte und Dank
 
