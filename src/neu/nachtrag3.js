@@ -21,8 +21,6 @@ export function baueNachtrag3({B,K,T,lin,fe,tafel,balken3,bau,lok,schildAn}){
   st(1240,-2115,2.2,(y,W)=>{ B.kasten('stahl',0,0,0,.2,.7,.5,gelb); balken3(B,'bretter',[-1.8,.35,0],[1.8,1.05,0],.24,.08,HOLZ); const q=W(0,0); K.kreis(q[0],q[1],.4,y-1,y+.8); });
   for(const [x,z,w] of [[1246,-2098,-1.9],[1222,-2086,3.1],[1290,-1977,.4],[1377,-2003,-1.2],[1268,-2070,2.4]]) st(x,z,w,y=>{ B.kasten('bretter',0,.42,0,1.8,.06,.4,HOLZ,{unten:1}).kasten('bretter',0,.62,-.24,1.8,.34,.05,HOLZ).kasten('stein',-.7,0,0,.12,.42,.4,[.9,.9,.9]).kasten('stein',.7,0,0,.12,.42,.4,[.9,.9,.9]); K.kasten(x,z,.9,.25,w,y-1,y+.9); });
   st(1246,-1977,-.75,()=>{ B.kasten('balken',-1.3,0,0,.12,2.2,.12,HOLZ).kasten('balken',1.3,0,0,.12,2.2,.12,HOLZ); tafel(B,T.neu('Freizeitanlage Lohberg',{bg:'#2f6b45',fg:'#fff'}),0,1.35,.08,2.7,.6); });
-  // ==== Bolzplatz Talstrasse: niedriger Ballfangzaun hinter den Toren
-  { const s=SPORT.find(q=>q.art==='bolz'&&!q.c),W=lok([s.x,s.z],s.w),gr=lin('4a6b55'); for(const v of [-1]){ const c=W(0,v*(s.b+1.2)); B.setz(c[0],s.y,c[1],s.w); for(let i=0;i<=6;i++) B.kasten('stahl',-9+i*3,-.3,0,.08,4.3,.08,gr); for(const h of [.1,2,3.95]) B.kasten('stahl',0,h,0,18,.05,.05,gr); B.poly('netz',[[-9,0,0],[9,0,0],[9,4,0],[-9,4,0]],[.4,.5,.42],[[0,0],[54,0],[54,12],[0,12]]); K.kasten(c[0],c[1],9,.1,s.w,s.y-1,s.y+4); } }
   // ==== Haus Hiesfeld: Restaurant im alten Wasserschloss, Schild und Laternen an der Auffahrt
   schildAn([2946,-556],'Haus Hiesfeld · Restaurant',{w:6.5,h:.8,y:3.1,bg:'#4a2f22',fg:'#f3e3c0'});
   void fe; void WEISS; void h2; }

@@ -85,6 +85,7 @@ Auf der Karte (`M`) schaltet `U` zwischen Stadt und Umland um.
 | `E` | reden, Treppen | `O` | Ortsliste, `Enter` reist hin |
 | `F` | fliegen/landen (`Leertaste` hoch, `C` runter) | `P` | Pause (dann `B`: Bildschärfe) |
 | `R` / `I` | Infotafel zum Ort | `Q` | Quellen |
+| `V` | Hinweis schicken | | |
 
 **Handy und Tablet:** Linker Daumen läuft (Stick), Wischen dreht den Blick. Knöpfe für Springen, Schnell und Fliegen; Leute und Infotafeln über die Knöpfe, die in der Nähe erscheinen.
 
@@ -108,6 +109,7 @@ node werkzeug/bauen.mjs          # baut nach seite/
 | `src/landplan.js`, `src/land.js` | Umland: Lageplan und Gelände |
 | `src/hiesfeld.js`, `src/landtexte.js` | Umland: Bauten und Texte |
 | `src/neu/` | die ganze Welt von 2000 (Details in [LIESMICH.md](LIESMICH.md)) |
+| `src/meldung.js`, `server/hinweis.php` | „Hinweis schicken“ aus dem Spiel |
 | `src/aera.js` | Wechsel zwischen den Zeiten |
 | `src/leute.js`, `src/main.js` | Verhalten der Bewohner, Steuerung und Spielablauf |
 | `src/savona/`, `daten/` | übernommene Module; Figuren, Texturen, Klänge |
@@ -123,7 +125,7 @@ git push origin gh-pages
 
 Ihr kennt Dinslaken und wisst etwas, das hier noch fehlt oder nicht stimmt? Wie ein Haus aussah, wo ein Laden war, eine Geschichte, ein altes Foto? Zusammenarbeit ist ausdrücklich erwünscht, denn nur so kommen die Details hinein.
 
-**Nehmt Kontakt auf:** einfach [hier ein Issue eröffnen](https://github.com/mibah/Dinslaken_1540/issues/new).
+**Nehmt Kontakt auf:** direkt im Spiel mit Taste `V` oder im Pausenmenü über „Hinweis schicken“. Das Spiel macht ein Bild der Stelle, ihr schreibt dazu, was fehlt. Oder [hier ein Issue eröffnen](https://github.com/mibah/Dinslaken_1540/issues/new).
 
 ## Rechte und Dank
 
