@@ -44,7 +44,7 @@ export async function baueHoehen(warte){
     flaeche(RAENGE,.01,(k,q,x,z)=>{ if(q>=0) H[k]=rangHoehe(x,z); }); flaeche(BUEHNE,.01,(k,q,x,z)=>{ if(q>=0) H[k]=buehnenHoehe(x,z); }); flaeche(BURGP,0,(k,q,x,z)=>{ if(Math.hypot(x+88.2,z+137)<7||(x<-93&&z>-146&&abstand(BUEHNE,x,z,true)<2.9)) H[k]=PODIUM; }); flaeche([[-87,-133.6],[-73,-133.6],[-73,-126],[-87,-126]],0,(k,q,x,z)=>{ if(q>=0&&H[k]>-1.9) H[k]=-1.9; }); }
   { const [x,z]=DORF; for(let j=-24;j<=24;j++) for(let i=-24;i<=24;i++){ const a=Math.round((x-WX0)/D)+i,b=Math.round((z-WZ0)/D)+j,q=Math.hypot(WX0+a*D-x,WZ0+b*D-z); if(q<52) H[b*NX+a]=lerp(DORFY,H[b*NX+a],sm(23,50,q)); } }
   // Talstrasse am Bolzplatz: Fahrbahn, Gehwege und Vorgaerten eben, nur der Platz selbst liegt tiefer (kurze Boeschung am Rand)
-  flaeche([[1283,-1602],[1273,-1562],[1267.6,-1538],[1267.6,-1526],[1270.5,-1504],[1288,-1504],[1304,-1526],[1301,-1562],[1298,-1602]],16,(k,q)=>{ H[k]=q>=0?1.0:lerp(1.0,H[k],sm(0,16,-q)); });
+  flaeche([[1277,-1602],[1271.4,-1586],[1268.6,-1566],[1267.6,-1538],[1267.6,-1526],[1270.5,-1504],[1288,-1504],[1304,-1526],[1301,-1562],[1298,-1602]],16,(k,q)=>{ H[k]=q>=0?1.0:lerp(1.0,H[k],sm(0,16,-q)); });
   for(const s of SPORT){ let m=0,n=0; for(const q of [...s.p,[s.x,s.z]]){ m+=hoehe(...q); n++; } s.y=m/n-(s.tief||0); } for(const h of [HUEGEL,KIRCHBERG]){ flaeche(h.p,0,(k,q,x,z)=>{ if(q>0) H[k]+=h.h*sm(0,1,q/h.s)*(.93+.14*rausch(x*.12,z*.12)); }); } for(const s of SPORT) flaeche(s.p,12,(k,q)=>{ H[k]=q>=0?s.y:lerp(s.y,H[k],s.tief?sm(0,2.2,-q):sm(2,12,-q)); });
   zeit2000.h=hoehe; await warte();
 }
