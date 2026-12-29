@@ -86,6 +86,7 @@ export function male(g,x0,z0,m,px,fein){ const s=px/m; g.setTransform(s,0,0,s,-x
   g.strokeStyle='#8a675b'; g.lineWidth=7; for(const o of L.s) if(o.fz){ pfad(o.p); g.stroke(); }
   for(const o of L.s){ if(o.fuss||o.gb-o.fb<1) continue; g.strokeStyle='#a8a399'; g.lineWidth=o.fb+.34; pfad(o.p); g.stroke(); }
   for(const o of L.s){ if(o.fuss) continue; g.strokeStyle=o.k===2?'#565657':o.k===1||o.kp?'#5c5c5d':o.gb-o.fb<1?'#72706b':o.rosa?'#8d7268':h2(o.m[0],o.m[1])<.16?'#86776c':'#646361'; g.lineWidth=o.fb; pfad(o.p); g.stroke(); }
+  if(x1>1225&&x0<1272&&z1>-1496&&z0<-1480){ g.fillStyle='#646361'; pfad([[1230,-1487.5],[1266.5,-1493.5],[1265.4,-1489.5],[1231.6,-1483.9]],1); g.fill(); } // Parkbucht Talstrasse: ohne Randlinie und Markierung
   if(fein){ g.lineCap='butt'; for(const o of L.s){ if(o.fuss||!o.k||o.p.length<2) continue; g.strokeStyle='#d5d4cd'; g.lineWidth=.14; g.setLineDash([3,6]); pfad(o.p); g.stroke(); g.setLineDash([]); }
     // Stellplaetze
     for(const o of PLAETZE) if(o.art==='park'){ const [a,b]=o.p,l=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/l,uz=(b[1]-a[1])/l; g.save(); pfad(o.p,1); g.clip(); g.strokeStyle='#cfcec8'; g.lineWidth=.12; for(let r=3;r<185;r+=16) for(let t=0;t<l;t+=2.5) for(const e of [0,5]){ g.beginPath(); g.moveTo(a[0]+ux*t-uz*(r+e),a[1]+uz*t+ux*(r+e)); g.lineTo(a[0]+ux*t-uz*(r+e+4.8),a[1]+uz*t+ux*(r+e+4.8)); g.stroke(); } g.restore(); } }
