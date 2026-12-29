@@ -1,5 +1,5 @@
 // Balkone und Eingaenge an der Talstrasse, dazu die Ampelkreuzung Augustastrasse/Katharinenstrasse (bis 2019, vor dem Kreisel)
-import * as THREE from 'three'; import { HAUS, h2, ohneHaus } from './stadt.js'; import { hoehe } from './gelaende.js'; import { balkonSeite } from './siedlung98.js';
+import * as THREE from 'three'; import { HAUS, h2, ohneHaus, KELLER } from './stadt.js'; import { hoehe } from './gelaende.js'; import { balkonSeite } from './siedlung98.js';
 export function baueTal({B,K,lin,tafel,T,an}){
   const WEISS=lin('f1f0ea'),GRAU=lin('9a9d9f'),HELL=lin('d6d4cb'),DUNKEL=lin('34373a'),HOLZ=[.8,.62,.48],BL=['b8443a','d8b23a','7a4f8c','d9d9d3'].map(lin);
   const L=HAUS.filter(o=>(o.art==='hoch'||o.art==='block')&&!ohneHaus(o.x,o.z)), ecken=o=>{ const c=Math.cos(o.w),s=Math.sin(o.w),a=o.W/2,d=o.D/2; return [[-a,d],[a,d],[a,-d],[-a,-d]].map(([x,z])=>[o.x+x*c+z*s,o.z-x*s+z*c]); }, inH=(x,z,ich)=>L.some(o=>{ if(o===ich) return false; const c=Math.cos(o.w),s=Math.sin(o.w),u=x-o.x,v=z-o.z; return Math.abs(u*c-v*s)<o.W/2+.3&&Math.abs(u*s+v*c)<o.D/2+.3; });
@@ -48,11 +48,21 @@ export function baueTal({B,K,lin,tafel,T,an}){
       if(sd!==sF) continue; x=fx(l);
       for(let k=0;k<5;k++){ const X=x+r*(4.2+k*.75); B.kasten('stahl',X,-.1,.9,.05,.85,.05,GRAU).kasten('stahl',X,-.1,1.6,.05,.85,.05,GRAU).kasten('stahl',X,.72,1.25,.05,.05,.75,GRAU); } { const q=Q(x+r*5.7,1.25); K.kasten(q[0],q[1],1.6,.4,w,y-1,y+.9); }
       for(let k=0;k<nt;k++){ const X=x+r*(9.3+k*1.45); B.kasten('matt',X,.05,.9,1.3,1.15,1.05,k%2?lin('3f6a45'):lin('4a4d50')).kasten('matt',X,1.2,.9,1.36,.08,1.12,k===1?lin('c9a820'):lin('2f3133')); } { const q=Q(x+r*(9.3+(nt-1)*.725),.9); K.kasten(q[0],q[1],nt*.725,.6,w,y-1,y+1.3); } } }
-  // ==== Muellcontainer an Nr. 63: Betonschraenke mit Metalltueren, nah an Weg und Strasse
-  { const p=[1285.7,-1571.5],w=-.26,y=hoehe(...p),BET=lin('a7a196'),n=4,b=1.62,T_=1.5,H=1.62,STAHL=lin('7f8a86'); B.setz(p[0],y,p[1],w); B.kasten('matt',0,-.2,0,n*b+.12,.28,T_+.1,lin('8f8b84'));
-    B.kasten('matt',0,.08,-T_/2+.05,n*b,H,.1,BET); for(let k=0;k<=n;k++) B.kasten('matt',(k-n/2)*b,.08,0,.12,H,T_,BET); B.kasten('matt',0,H+.04,0,n*b+.24,.13,T_+.2,lin('b3ada2'),{unten:1});
-    for(let k=0;k<n;k++){ const x=(k-(n-1)/2)*b; B.kasten('stahl',x,.1,T_/2-.06,b-.12,H-.08,.05,lin('5d6663')); for(const s of [-1,1]){ B.kasten('stahl',x+s*.365,.14,T_/2-.02,.7,H-.18,.05,STAHL); for(let q=0;q<4;q++) B.kasten('dunkel',x+s*.365,1.2+q*.07,T_/2+.008,.42,.025,.01); B.kasten('stahl',x+s*.08,.78,T_/2+.03,.035,.3,.05,GRAU); for(const h of [.35,1.3]) B.kasten('stahl',x+s*.7,h,T_/2+.012,.05,.12,.04,lin('4b5250')); } }
-    K.kasten(p[0],p[1],n*b/2+.1,T_/2+.06,w,y-1,y+1.8); }
+  // ==== Muellboxen an Nr. 63 aus Beton mit Metalltueren: zwei mit dem Ruecken zur Strasse, die beiden anderen dicht dahinter, dazwischen ein schmaler Gang
+  { const m=[1286,-1572.7],w=1.42,BET=[1.25,1.65,2.55],DECK=[1.07,1.42,2.20],n=2,b=1.66,T_=1.42,H=1.6,STAHL=lin('7f8a86'); for(const [ab,dr] of [[-1.4,0],[1.4,Math.PI]]){ const p=[m[0]+Math.sin(w)*ab,m[1]+Math.cos(w)*ab],W=w+dr,y=hoehe(...p); B.setz(p[0],y,p[1],W);
+    B.kasten('putz',0,-.25,0,n*b+.16,.31,T_+.06,DECK); B.kasten('putz',0,.06,-T_/2+.06,n*b+.1,H,.12,BET); for(let k=0;k<=n;k++) B.kasten('putz',(k-n/2)*b,.06,0,.14,H,T_,BET); B.kasten('putz',0,H+.04,0,n*b+.3,.15,T_+.2,DECK,{unten:1});
+    for(let k=0;k<n;k++){ const x=(k-(n-1)/2)*b; B.kasten('stahl',x,.1,T_/2-.08,b-.14,H-.08,.05,lin('5d6663')); for(const s of [-1,1]){ B.kasten('stahl',x+s*.375,.14,T_/2-.05,.72,H-.18,.05,STAHL); for(let q=0;q<4;q++) B.kasten('dunkel',x+s*.375,1.2+q*.07,T_/2-.022,.42,.025,.01); B.kasten('stahl',x+s*.08,.78,T_/2,.035,.3,.05,GRAU); for(const h of [.35,1.3]) B.kasten('stahl',x+s*.71,h,T_/2-.018,.05,.12,.04,lin('4b5250')); } }
+    K.kasten(p[0],p[1],n*b/2+.12,T_/2+.04,W,y-1,y+1.8); } }
+  // ==== Kellertreppen hinter Nr. 63 und in der Ecke hinter Nr. 61: Schacht aus Beton, Stahltuer unten, Gelaender
+  for(const o of KELLER){ const y=hoehe(o.x,o.z),W=o.w,BET=[1.16,1.54,2.38],STUFE=[1.38,1.81,2.83],{hw,hl,t,lt}=o,se=o.seite,tw=t+.25; B.setz(o.x,y,o.z,W); const n=8,e=lt/n;
+    for(let k=0;k<n;k++) B.kasten('putz',0,-tw,-hl+(k+.5)*e,hw*2+.04,tw-(k+1)*t/n,e+.01,k%2?STUFE:[1.28,1.68,2.61]); B.kasten('putz',0,-tw,-hl+lt+(hl*2-lt)/2,hw*2+.04,.25,hl*2-lt,BET); B.kasten('stahl',0,-t,-hl+lt+(hl*2-lt)/2,.28,.012,.28,lin('5b5f60'));
+    // Waende: aussen und am Ende bis knapp ueber den Boden, innen vor der Hauswand
+    B.kasten('putz',se*(hw+.09),-tw,0,.18,tw+.14,hl*2+.36,BET); B.kasten('putz',0,-tw,hl+.09,hw*2,tw+.14,.18,BET); B.kasten('putz',-se*(hw+.055),-tw,0,.11,tw+.03,hl*2+.36,BET); B.kasten('putz',0,-.3,-hl-.1,hw*2+.36,.32,.2,BET);
+    // Tuer im Hausinneren hin
+    { const z=-hl+lt+(hl*2-lt)/2-.02,x=-se*(hw+.02); for(const s of [-1,1]) B.kasten('putz',-se*(hw+.055),-.02,z+s*.6,.13,.94,.18,BET); B.kasten('putz',-se*(hw+.055),.68,z,.13,.24,1.04,BET); B.kasten('dunkel',-se*(hw+.06),-.1,z,.11,.8,1.04); B.kasten('stahl',x,-t,z,.08,2.06,1.02,lin('8d9391')); B.kasten('stahl',x+se*.03,-t+.03,z,.06,1.96,.88,lin('54645b')); B.kasten('scheibe',x+se*.065,-t+1.3,z,.012,.42,.5); B.kasten('stahl',x+se*.09,-t+.98,z+.33,.05,.05,.14,GRAU); B.kasten('lack',x+se*.05,-t+2.12,z,.12,.12,.26,[1.4,1.35,1.2],{unten:1}); }
+    // Gelaender
+    for(const h of [.55,1.0]) B.kasten('stahl',se*(hw+.09),h,0,.045,.045,hl*2+.2,GRAU,{unten:1}).kasten('stahl',0,h,hl+.09,hw*2+.18,.045,.045,GRAU,{unten:1}); for(let k=0;k<=3;k++) B.kasten('stahl',se*(hw+.09),.1,-hl-.08+k*(hl*2+.17)/3,.045,.92,.045,GRAU);
+    { const Z=(u,v)=>[o.x+u*Math.cos(W)+v*Math.sin(W),o.z-u*Math.sin(W)+v*Math.cos(W)]; let q=Z(se*(hw+.12),0); K.kasten(q[0],q[1],.1,hl+.15,W,y-3,y+1.05); q=Z(0,hl+.12); K.kasten(q[0],q[1],hw+.1,.1,W,y-3,y+1.05); K.grube(o.x,o.z,hw+.02,hl,W,y,y-t,lt); } }
   // ==== Kindergarten: Vordach am Eingang, bunte Fensterbilder, Zaun, Sandkasten und Spielgeraete auf dem Hof
   { const ROT=lin('c0392b'),BLAU=lin('2f6fa8'),GELB=lin('e8b923'),GRUEN=lin('4d8b4a'),w=.06; { // Eingang an der Nordseite, kurz vor dem Zaun am Ende der Strasse (Auskunft eines Anwohners)
       const c=[1253,-1611.6],p=[c[0]+.6*Math.cos(w)-5.5*Math.sin(w),c[1]-.6*Math.sin(w)-5.5*Math.cos(w)],y=hoehe(p[0],p[1]-1); B.setz(p[0],y,p[1],w+Math.PI); B.kasten('matt',0,2.7,1.2,5,.18,2.5,ROT,{unten:1}); for(const x of [-2.3,2.3]){ B.kasten('stahl',x,-.2,2.25,.1,2.9,.1,GELB); K.kreis(p[0]-x*Math.cos(w)-2.25*Math.sin(w),p[1]+x*Math.sin(w)-2.25*Math.cos(w),.1,y-1,y+2.7); }

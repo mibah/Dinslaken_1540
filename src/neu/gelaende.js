@@ -61,6 +61,7 @@ export function male(g,x0,z0,m,px,fein){ const s=px/m; g.setTransform(s,0,0,s,-x
   g.fillStyle='#7a8650'; for(const n of ['gewerbe','gewerbe2']){ pfad(ZONE[n],1); g.fill(); }
   g.fillStyle='#8c8880'; for(const n of ['mitte']){ g.save(); g.globalAlpha=.42; pfad(ZONE[n],1); g.fill(); g.restore(); } g.fillStyle='#837f78'; for(const n of ['altstadt','neustadt','zeche']){ pfad(ZONE[n],1); g.fill(); }
   g.fillStyle=g.strokeStyle='#7f7d78'; for(const o of L.v){ const f=(o.k[1]-o.k[0])*(o.k[3]-o.k[2]); if(f<1300) continue; pfad(o.p,1); g.lineWidth=f>5000?44:20; g.stroke(); }
+  if(x1>1228&&x0<1242&&z1>-1584&&z0<-1498){ g.fillStyle='#6e7c44'; pfad([[1227.6,-1584],[1241,-1584],[1241,-1498],[1229.6,-1498],[1229.6,-1571],[1227.6,-1580]],1); g.fill(); } // Bolzplatz Talstrasse: das Pflaster vom Nachbarhaus endet an den Bueschen
   g.fillStyle='#76893f'; for(const o of L.p) viel(o); g.fillStyle='#4d4730'; for(const o of L.w) viel(o); 
   for(const h of HALDEN){ if(h.k===undefined) h.k=kasten(h.p); if(h.k[0]>x1||h.k[1]<x0||h.k[2]>z1||h.k[3]<z0) continue; if(h.n==='nord'){ const M=h.p.reduce((a,q)=>[a[0]+q[0]/h.p.length,a[1]+q[1]/h.p.length],[0,0]); for(const [f,c] of [[.80,'#5d5a45'],[.66,'#4b4945'],[.5,'#3f3e3d']]){ g.fillStyle=c; pfad(h.p.map((q,i)=>[M[0]+(q[0]-M[0])*f*(.95+.1*h2(i,f*9)),M[1]+(q[1]-M[1])*f*(.95+.1*h2(i+4,f*9))]),1); g.fill(); } } }
   // Trabrennbahn: Sandbahn, innen Rasen
