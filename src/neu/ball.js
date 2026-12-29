@@ -1,0 +1,27 @@
+// Fussball auf dem Bolzplatz Talstrasse: Klick oder E schiesst ihn in Blickrichtung, Hineinlaufen schiebt ihn an
+import * as THREE from 'three'; import { licht } from '../stoffe.js'; import { riceve } from '../savona/figure.js'; import { SPORT } from './stadt.js'; import { hoehe } from './gelaende.js';
+const R=.12, PLATZ=SPORT.find(s=>s.tief), LINIE=PLATZ.b-3.6, START=[PLATZ.x+.8,PLATZ.z+LINIE-4.5]; // vor dem linken Tor, von den Haeusern aus gesehen
+// schwarze Fuenfecke, weisse Sechsecke, graue Naehte
+function haut(){ const t=(1+Math.sqrt(5))/2,E=[],W=[]; for(const a of [-1,1]) for(const b of [-t,t]) E.push([0,a,b],[a,b,0],[b,0,a]); for(const a of [-1,1]) for(const b of [-1,1]) for(const c of [-1,1]) W.push([a,b,c]); for(const a of [-1/t,1/t]) for(const b of [-t,t]) W.push([0,b,a],[b,a,0],[a,0,b]); const n=v=>{ const l=Math.hypot(...v); return v.map(q=>q/l); },P=[...E.map(v=>[n(v),1.0]),...W.map(v=>[n(v),1.035])];
+  const w=256,h=128,c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'),I=g.createImageData(w,h); for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const f=x/w*Math.PI*2,a=(y+.5)/h*Math.PI,d=[-Math.cos(f)*Math.sin(a),Math.cos(a),Math.sin(f)*Math.sin(a)]; let m=-9,m2=-9,k=0; P.forEach(([p,s],i)=>{ const q=(p[0]*d[0]+p[1]*d[1]+p[2]*d[2])*s; if(q>m){ m2=m; m=q; k=i; } else if(q>m2) m2=q; }); const v=m-m2<.012?120:k<12?26:232,o=(y*w+x)*4; I.data[o]=v; I.data[o+1]=v; I.data[o+2]=v*.98; I.data[o+3]=255; } g.putImageData(I,0,0); const T=new THREE.CanvasTexture(c); T.colorSpace=THREE.SRGBColorSpace; T.anisotropy=4; return T; }
+export function baueBall({S,K,ton,tor}){
+  const mat=new THREE.MeshStandardMaterial({map:haut(),roughness:.5}); licht(mat); riceve(mat); const m=new THREE.Mesh(new THREE.SphereGeometry(R,24,16),mat); m.castShadow=m.receiveShadow=true; m.name='ball'; S.add(m);
+  const b={x:0,y:0,z:0,vx:0,vy:0,vz:0,innen:false,ruht:0,zeit:9,mesh:m}, achse=new THREE.Vector3(), q=new THREE.Quaternion();
+  const boden=(x,z)=>hoehe(x,z)+R, zurueck=()=>{ [b.x,b.z]=START; b.y=boden(b.x,b.z); b.vx=b.vy=b.vz=0; b.innen=false; b.ruht=0; }; zurueck();
+  const nah=ich=>{ if(ich.flug) return false; const dx=b.x-ich.x,dz=b.z-ich.z,d=Math.hypot(dx,dz); return d<2.4&&Math.abs(b.y-R-ich.y)<1.3&&(d<1||(-Math.sin(ich.yaw)*dx-Math.cos(ich.yaw)*dz)/d>.25); };
+  const kick=ich=>{ if(!nah(ich)||b.zeit<.25) return false; const v=ich.v>4?15:12; b.vx=-Math.sin(ich.yaw)*v+ich.vx*.25; b.vz=-Math.cos(ich.yaw)*v+ich.vz*.25; b.vy=Math.min(7.6,2.4+Math.max(0,ich.pitch+.2)*8); b.zeit=0; b.ruht=0; ton()?.schritt('legno',1.5); return true; };
+  // Tor: Latte, Netz hinten und an den Seiten, die Pfosten sind feste Hindernisse
+  function tore(px,py,pz){ for(const s of [-1,1]){ const l=PLATZ.z+s*LINIE,d=(b.z-l)*s,d0=(pz-l)*s,u=b.x-PLATZ.x,u0=px-PLATZ.x,tief=y=>1.9-Math.min(2.4,Math.max(0,y))/2.4*1.2,y=b.y-hoehe(b.x,b.z); if(d<-1||d>3||Math.abs(u)>4.4) continue;
+      if(d0<0&&d>=0&&Math.abs(u)<3.66){ if(y>2.32&&y<2.68){ b.vz*=-.55; b.vy*=.6; b.z=pz; ton()?.schritt('pietra',1.4); return; } if(y<=2.32){ b.innen=true; tor(); } }
+      if(b.innen){ if(d<0) b.innen=false; else { const t=tief(y)-R; if(d>t){ b.z=l+s*t; b.vz*=-.08; b.vx*=.4; b.vy*=.5; } if(Math.abs(u)>3.72-R){ b.x=PLATZ.x+Math.sign(u)*(3.72-R); b.vx*=-.08; b.vz*=.5; } } }
+      else if(d>0&&d<tief(y)&&Math.abs(u)<3.72&&y<2.4){ if(d0<tief(py-hoehe(px,pz))&&Math.abs(u0)<3.72) b.innen=true; else { b.x=px; b.z=pz; b.vx*=-.12; b.vz*=-.12; } } } }
+  function aktualisiere(dt,ich){ const fern=Math.hypot(ich.x-b.x,ich.z-b.z); m.visible=fern<170; b.zeit+=dt; if(fern>130){ if(Math.hypot(b.x-START[0],b.z-START[1])>.1) zurueck(); m.position.set(b.x,b.y,b.z); return; }
+    // anlaufen schiebt den Ball vor sich her
+    if(!ich.flug&&b.zeit>.3&&ich.v>.3&&Math.abs(b.y-R-ich.y)<.7){ const dx=b.x-ich.x,dz=b.z-ich.z,d=Math.hypot(dx,dz)||.01; if(d<.5&&(ich.vx*dx+ich.vz*dz)>0){ const v=ich.v*1.35+.6; b.vx=(dx/d*.45+ich.vx/ich.v*.55)*v; b.vz=(dz/d*.45+ich.vz/ich.v*.55)*v; b.ruht=0; b.zeit=0; } }
+    let v=Math.hypot(b.vx,b.vy,b.vz); if(v>.02||b.y>boden(b.x,b.z)+.01){ const n=Math.min(40,Math.max(1,Math.ceil(v*dt/.1))),h=dt/n; for(let i=0;i<n;i++){ const px=b.x,py=b.y,pz=b.z; b.vy-=9.81*h; b.x+=b.vx*h; b.y+=b.vy*h; b.z+=b.vz*h;
+        const p={x:b.x,z:b.z}; if(K.schiebe(p,R,b.y-R-.35)){ const nx=p.x-b.x,nz=p.z-b.z,l=Math.hypot(nx,nz)||1,vn=(b.vx*nx+b.vz*nz)/l; if(vn<0){ if(vn<-2.5) ton()?.schritt('legno',.8); b.vx-=1.45*vn*nx/l; b.vz-=1.45*vn*nz/l; } b.x=p.x; b.z=p.z; } tore(px,py,pz);
+        const g=boden(b.x,b.z); if(b.y<=g){ b.y=g; if(b.vy<-1.2){ if(b.vy<-3) ton()?.schritt('erba',1.2); b.vy*=-.52; b.vx*=.84; b.vz*=.84; } else { b.vy=0; b.vx-=(hoehe(b.x+.3,b.z)-hoehe(b.x-.3,b.z))/.6*5*h; b.vz-=(hoehe(b.x,b.z+.3)-hoehe(b.x,b.z-.3))/.6*5*h; const w=Math.hypot(b.vx,b.vz),f=Math.max(0,w-2.2*h)/(w||1); b.vx*=f; b.vz*=f; } } }
+      const w=Math.hypot(b.vx,b.vz); if(w>.02){ achse.set(b.vz/w,0,-b.vx/w); q.setFromAxisAngle(achse,w*dt/R); m.quaternion.premultiply(q); } b.ruht=w<.15&&Math.abs(b.vy)<.3?b.ruht+dt:0; if(b.ruht>.4&&b.y<=boden(b.x,b.z)+.01) b.vx=b.vy=b.vz=0; } else b.ruht+=dt;
+    // im Gebuesch, auf der Strasse oder hinterm Zaun: nach einer Weile liegt er wieder am Tor
+    if(b.ruht>9&&(Math.abs(b.x-PLATZ.x)>PLATZ.a+3.5||Math.abs(b.z-PLATZ.z)>PLATZ.b+3)&&fern>1.5) zurueck(); m.position.set(b.x,b.y,b.z); }
+  m.position.set(b.x,b.y,b.z); return {b,aktualisiere,nah,kick,zurueck}; }
