@@ -16,7 +16,7 @@ export function gehwege(){ lege(); const KN=[], RA=new Map(), Z=8, zelle=(x,z)=>
   const prob=(a,b)=>{ const l=Math.hypot(b.x-a.x,b.z-a.z),n=Math.max(2,Math.ceil(l/.6)); let bahn=0; for(let i=1;i<n;i++){ const x=a.x+(b.x-a.x)*i/n,z=a.z+(b.z-a.z)*i/n; if(verbaut(x,z)) return {l,bahn,haus:1}; if(aufFahrbahn(x,z,0)) bahn+=l/n; } return {l,bahn}; };
   const seitlich=(P,d)=>P.map((p,i)=>{ const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],n=(u,v)=>{ const l=Math.hypot(v[0]-u[0],v[1]-u[1])||1; return [-(v[1]-u[1])/l,(v[0]-u[0])/l]; }; if(!i) { const q=n(p,b); return [p[0]+q[0]*d,p[1]+q[1]*d]; } if(i===P.length-1){ const q=n(a,p); return [p[0]+q[0]*d,p[1]+q[1]*d]; } const u=n(a,p),v=n(p,b),m=[u[0]+v[0],u[1]+v[1]],l=Math.hypot(...m)||1,k=d/Math.max(.5,(m[0]*u[0]+m[1]*u[1])/l); return [p[0]+m[0]/l*k,p[1]+m[1]/l*k]; });
   const breit=w=>2*(Math.max(.3,w/2-.35)/.8+1);
-  for(const s of STR){ if(s.fuss) zug(s.p,6); else if(s.gb-s.fb>1) for(const m of [-1,1]) zug(seitlich(s.p,m*(s.fb+s.gb)/4),breit((s.gb-s.fb)/2),1); } for(const w of PARKWEGE) zug(w.p,breit(w.b)); zug(LADENWEG,2.6);
+  for(const s of STR){ if(s.fuss) zug(s.p,6); else if(s.gb-s.fb>1) for(const m of [-1,1]) zug(seitlich(s.p,s.bucht&&m>0?6.5:m*(s.fb+s.gb)/4),breit((s.gb-s.fb)/2),1); } for(const w of PARKWEGE) zug(w.p,breit(w.b)); zug(LADENWEG,2.6);
   // Enden verbinden: erst um die Ecke, dann ueber die Strasse
   const enden=KN.map((k,i)=>k.n.length<2?i:-1).filter(i=>i>=0);
   for(const i of enden){ let n=0; for(const [,k] of nahe(KN[i].x,KN[i].z,9)){ if(k===i||KN[i].n.includes(k)) continue; const p=prob(KN[i],KN[k]); if(p.haus||p.bahn>.01) continue; kante(i,k); if(++n>1) break; } }
