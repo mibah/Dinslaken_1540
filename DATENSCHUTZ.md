@@ -1,6 +1,6 @@
 # Datenschutz im Spiel „Dinslaken 1540 & 2000“
 
-Verantwortlich ist Mikel Bahn, Kontaktdaten im [Impressum](https://mikelbahn.de/impressum). Ergänzend gilt die [Datenschutzerklärung von mikelbahn.de](https://mikelbahn.de/privacy).
+Verantwortlich ist Mikel Bahn, Kontaktdaten im [Impressum](https://mikelbahn.de/imprint). Ergänzend gilt die [Datenschutzerklärung von mikelbahn.de](https://mikelbahn.de/privacy).
 
 ## Aufruf des Spiels
 
