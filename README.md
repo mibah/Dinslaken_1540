@@ -127,6 +127,8 @@ Ihr kennt Dinslaken und wisst etwas, das hier noch fehlt oder nicht stimmt? Wie 
 
 **Nehmt Kontakt auf:** direkt im Spiel mit Taste `V` oder im Pausenmenü über „Hinweis schicken“. Das Spiel macht ein Bild der Stelle, ihr schreibt dazu, was fehlt. Oder [hier ein Issue eröffnen](https://github.com/mibah/Dinslaken_1540/issues/new).
 
+Was beim Abschicken passiert, steht in den [Datenschutzhinweisen](DATENSCHUTZ.md).
+
 ## Rechte und Dank
 
 - Figuren, Bewegungen, Schilder, Baumformen und Musik aus [„Savona, 1525“](https://github.com/mirkodandrea/savona-1525) von mirkodandrea, hier angepasst: Code [MIT](src/savona/LICENSE-MIT.txt), Inhalte CC BY 4.0
